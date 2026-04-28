@@ -75,10 +75,20 @@ const defineRstestDynamicImport =
     interopDefault: boolean;
     assetFiles: Record<string, string>;
   }) =>
-  async (specifier: string, importAttributes: ImportCallOptions) => {
+  async (
+    specifier: string,
+    importAttributes: ImportCallOptions,
+    origin?: string,
+  ) => {
+    // `origin` is the absolute path of the source module that produced the
+    // `import()` call, injected by rspack's `RstestPlugin` when
+    // `injectDynamicImportOrigin` is enabled. Falling back to `testPath`
+    // keeps the vm `importModuleDynamically` callback (which has no origin
+    // to pass) working as before.
+    const resolveBase = origin ?? testPath;
     const resolvedPath = isAbsolute(specifier)
       ? pathToFileURL(specifier)
-      : import.meta.resolve(specifier, pathToFileURL(testPath));
+      : import.meta.resolve(specifier, pathToFileURL(resolveBase));
 
     // Use `.href` rather than `.pathname` so Windows absolute specifiers
     // round-trip through Node's ESM loader as valid `file:///D:/...` URLs

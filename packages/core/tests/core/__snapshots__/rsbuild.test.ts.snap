@@ -503,6 +503,7 @@ exports[`prepareRsbuild > should generate rspack config correctly (esm output) 1
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
@@ -1077,6 +1078,7 @@ exports[`prepareRsbuild > should generate rspack config correctly (jsdom) 1`] = 
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
@@ -1637,6 +1639,7 @@ exports[`prepareRsbuild > should generate rspack config correctly (node) 1`] = `
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
@@ -2199,6 +2202,7 @@ exports[`prepareRsbuild > should generate rspack config correctly in watch mode 
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
@@ -3096,6 +3100,7 @@ exports[`prepareRsbuild > should generate rspack config correctly with projects 
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
@@ -3657,6 +3662,7 @@ exports[`prepareRsbuild > should generate rspack config correctly with projects 
         {
           "hoistMockModule": true,
           "importMetaPathName": true,
+          "injectDynamicImportOrigin": true,
           "injectModulePathName": true,
           "manualMockRoot": "<ROOT>/packages/core/__mocks__",
         },
