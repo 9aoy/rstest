@@ -98,6 +98,12 @@ export const pluginBasic: (context: RstestContext) => RsbuildPlugin = (
               config.output ??= {};
               config.output.iife = false;
               // polyfill interop
+              // TODO: if we ever expose `output.importFunctionName` as a user
+              // option, rspack#13849's rewrite still reads it directly to pick
+              // the callee for non-string-literal `import()`. Either bind the
+              // runtime helper under the user-configured name as well, or move
+              // the dynamic-import-origin rewrite onto a dedicated rspack
+              // option so the two concerns stop sharing one identifier.
               config.output.importFunctionName = outputModule
                 ? 'import.meta.__rstest_dynamic_import__'
                 : '__rstest_dynamic_import__';
