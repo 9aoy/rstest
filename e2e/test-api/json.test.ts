@@ -7,12 +7,9 @@ it('should test json file correctly', async () => {
   // will bundle json file during build
   const jsonA = await import('./test.json');
 
-  // The two namespaces have the same semantic fields, but different shells:
-  // - runtime path (variable specifier) returns `{ ...content, default }`
-  //   from loadModule.ts's JSON branch — plain object, no `__esModule`.
-  // - bundled path (literal specifier) returns webpack's emulated namespace
-  //   with `__esModule: true` and `Symbol.toStringTag = 'Module'`.
-  // Compare fields, not the wrapper.
+  // Compare fields, not the namespace wrapper — runtime and bundled paths
+  // produce different shells (runtime: plain `{ ...content, default }`;
+  // bundled: webpack's `__esModule`/`Symbol.toStringTag` namespace).
   expect(json.value).toBe(123);
   expect(jsonA.value).toBe(123);
   expect(json.default).toEqual(jsonA.default);

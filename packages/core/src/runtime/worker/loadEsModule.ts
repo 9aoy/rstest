@@ -7,6 +7,7 @@ import { logger } from '../../utils/logger';
 import {
   asModule,
   clearSyntheticModuleCache,
+  createInteropProxy,
   interopModule,
   shouldInterop,
 } from './interop';
@@ -161,52 +162,7 @@ const defineRstestDynamicImport =
         return asModule(mod, modulePath, defaultExport);
       }
 
-      return new Proxy(mod, {
-        get(mod, prop) {
-          if (prop === 'default') {
-            return defaultExport;
-          }
-          /**
-           * interop invalid named exports. eg:
-           * exports: module.exports = { a: 1 }
-           * import: import { a } from 'mod';
-           */
-          return mod[prop] ?? defaultExport?.[prop];
-        },
-        has(mod, prop) {
-          if (prop === 'default') {
-            return defaultExport !== undefined;
-          }
-          return prop in mod || (defaultExport && prop in defaultExport);
-        },
-        getOwnPropertyDescriptor(mod, prop): any {
-          const descriptor = Reflect.getOwnPropertyDescriptor(mod, prop);
-          if (descriptor) {
-            return descriptor;
-          }
-          if (prop === 'default' && defaultExport !== undefined) {
-            return {
-              value: defaultExport,
-              enumerable: true,
-              configurable: true,
-            };
-          }
-        },
-        // Mirror the synthetic `default` exposed by the get / has /
-        // getOwnPropertyDescriptor traps so that `Object.keys`, spread,
-        // pretty-format / inline-snapshot all see it. Without this,
-        // __esModule-flagged CJS modules whose `module.exports` has no own
-        // `default` key (e.g. webpack/rspack output of named-only re-exports)
-        // would expose `proxy.default` via property access but drop it from
-        // enumeration — observably divergent from a real Module Namespace.
-        ownKeys(mod) {
-          const keys = Reflect.ownKeys(mod);
-          if (defaultExport !== undefined && !keys.includes('default')) {
-            keys.push('default');
-          }
-          return keys;
-        },
-      });
+      return createInteropProxy(mod, defaultExport);
     }
 
     if (returnModule) {
