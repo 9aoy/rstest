@@ -8,10 +8,10 @@ it('should test json file correctly', async () => {
   const jsonA = await import('./test.json');
 
   // The two namespaces have the same semantic fields, but different shells:
-  // - runtime path returns Node's native JSON Module Namespace (no
-  //   `__esModule`, no `Symbol.toStringTag`)
-  // - bundled path returns webpack's emulated namespace (with `__esModule`
-  //   and `Symbol.toStringTag = 'Module'`)
+  // - runtime path (variable specifier) returns `{ ...content, default }`
+  //   from loadModule.ts's JSON branch — plain object, no `__esModule`.
+  // - bundled path (literal specifier) returns webpack's emulated namespace
+  //   with `__esModule: true` and `Symbol.toStringTag = 'Module'`.
   // Compare fields, not the wrapper.
   expect(json.value).toBe(123);
   expect(jsonA.value).toBe(123);

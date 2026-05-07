@@ -136,14 +136,6 @@ const defineRstestDynamicImport =
 
     const importedModule = await import(modulePath, importAttributes);
 
-    // Preserve native dynamic-import semantics for `import()` calls rewritten
-    // by rspack's RstestPlugin (web-infra-dev/rspack#13849), which only sets
-    // `origin` for non-string-literal specifiers. Skip the CJS interop Proxy
-    // below so the test sees the raw Module Namespace Object.
-    if (origin !== undefined) {
-      return importedModule;
-    }
-
     if (
       shouldInterop({
         interopDefault,
