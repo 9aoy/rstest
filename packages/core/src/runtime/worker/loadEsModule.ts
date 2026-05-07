@@ -192,6 +192,20 @@ const defineRstestDynamicImport =
             };
           }
         },
+        // Mirror the synthetic `default` exposed by the get / has /
+        // getOwnPropertyDescriptor traps so that `Object.keys`, spread,
+        // pretty-format / inline-snapshot all see it. Without this,
+        // __esModule-flagged CJS modules whose `module.exports` has no own
+        // `default` key (e.g. webpack/rspack output of named-only re-exports)
+        // would expose `proxy.default` via property access but drop it from
+        // enumeration — observably divergent from a real Module Namespace.
+        ownKeys(mod) {
+          const keys = Reflect.ownKeys(mod);
+          if (defaultExport !== undefined && !keys.includes('default')) {
+            keys.push('default');
+          }
+          return keys;
+        },
       });
     }
 
