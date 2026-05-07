@@ -92,7 +92,12 @@ describe('dynamic-imported CJS namespace', () => {
 
     it('lists default + named keys in Object.keys', async () => {
       const ns: any = await dyn('./dynamic-import-interop/plain.cjs');
-      expect(Object.keys(ns).sort()).toEqual(['bar', 'default', 'foo']);
+      // Node 24 adds an internal `'module.exports'` key to CJS-via-ESM
+      // namespaces that earlier versions don't surface; assert the
+      // user-meaningful subset and ignore implementation-detail keys.
+      expect(Object.keys(ns)).toEqual(
+        expect.arrayContaining(['bar', 'default', 'foo']),
+      );
     });
   });
 });
