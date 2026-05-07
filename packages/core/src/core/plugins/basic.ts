@@ -123,8 +123,6 @@ export const pluginBasic: (context: RstestContext) => RsbuildPlugin = (
                   importMetaPathName: true,
                   hoistMockModule: true,
                   manualMockRoot: pathe.resolve(rootPath, '__mocks__'),
-                  // @ts-expect-error pending rspack release that ships this option
-                  // (https://github.com/web-infra-dev/rspack/pull/13849).
                   // The runtime hook below resolves relative dynamic-import
                   // specifiers against the source module that produced the
                   // call, instead of the test entry, fixing #1207.
