@@ -1,23 +1,9 @@
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { describe, it } from '@rstest/core';
-import { runRstestCli } from '../scripts/';
+import { expect, it } from '@rstest/core';
+// @ts-expect-error: plain .js module, no declaration file needed
+import { fetchStrings } from './dynamic-import-origin/index.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+it('should resolve template-literal dynamic imports against the source module', async () => {
+  const strings = (await fetchStrings('en-us')) as { greeting: string };
 
-describe('dynamic import relative resolution', () => {
-  it('should resolve template-literal dynamic imports against the source module', async () => {
-    const { expectExecSuccess } = await runRstestCli({
-      command: 'rstest',
-      args: ['run', './fixtures/dynamicImportRelative.test.ts'],
-      options: {
-        nodeOptions: {
-          cwd: __dirname,
-        },
-      },
-    });
-
-    await expectExecSuccess();
-  });
+  expect(strings.greeting).toBe('Hello');
 });
